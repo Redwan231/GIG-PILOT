@@ -2,215 +2,159 @@
 
 **An AI co-pilot for freelancers — discover the right gigs, score your fit, and draft winning proposals in your own voice.**
 
-> **Aethermind 2026 · National Innovation Challenge**
-> Theme: *AI and Software for Social Good with a Sustainable Business Model*
+> **Aethermind 2026 · National Innovation Challenge** — *AI & Software for Social Good with a Sustainable Business Model*
 
 [![Status](https://img.shields.io/badge/Round%201-Frontend%20Mockup%20(Live)-brightgreen)]()
 [![Next.js](https://img.shields.io/badge/Next.js-14-black)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-🔗 **Live demo:** `<ADD-YOUR-VERCEL-URL-HERE>`
-💻 **Repository:** https://github.com/Redwan231/GIG-PILOT
+🔗 **Live demo:** `<ADD-YOUR-VERCEL-URL-HERE>` · 💻 **Repo:** https://github.com/Redwan231/GIG-PILOT
 
 ---
 
-## 📍 Project status — what's done *now*
+## 📍 Status
 
-This repository currently holds the **Round 1 deliverable: a static, frontend-only UI
-prototype**. It is fully built and **deployed on Vercel**. There is **no backend, no
-database, and no AI/ML code** here yet — every number and job you see is local demo data
-served from memory ([`lib/api.ts`](lib/api.ts)) so the complete user journey can be
-clicked through without a server.
+| Phase | Deliverable | Status |
+|-------|-------------|--------|
+| **Round 1** | Deployed **frontend mockup** (static UI + demo data) | ✅ Done — live |
+| **Round 3 (Dec 11–20)** | Real backend, database & AI | 🔜 Planned |
+| **Round 4 (Dec 21)** | Demo Day working product | 🔜 Upcoming |
 
-| Phase | What | Status |
-|-------|------|--------|
-| **Round 1** | Problem, business model, pitch, and a deployed **frontend mockup** | ✅ **Done — live on Vercel** |
-| **Round 3 (Dec 11–20)** | Build the real product: backend, database, and AI | 🔜 Planned (see [Roadmap](#️-roadmap--what-will-be-built-dec-1120)) |
-| **Round 4 (Dec 21)** | Demo Day — working product showcase | 🔜 Upcoming |
+This repo currently contains **only the frontend** — no backend, DB, or AI code. All data is local mock data ([`lib/api.ts`](lib/api.ts)). The full product is built fresh during the Dec 11–20 window.
 
-> Per competition rules, all functional backend and AI code will be written **fresh**
-> during the official Dec 11–20 build window, in commits by each team member.
+## 🎯 Problem
 
----
+- **Noisy discovery** — good remote jobs are scattered across many platforms.
+- **No sense of fit** — freelancers waste applications on gigs they can't win.
+- **Proposals are hard** — personalized English cover letters are slow and draining.
 
-## 🎯 The problem
+Bangladesh has one of the world's largest freelancer populations — this directly affects their income.
 
-Bangladesh is one of the **largest sources of online freelancers in the world** — hundreds
-of thousands of young people earn in USD through remote work. But most of them lose time and
-income to three things:
+## 💡 Solution
 
-1. **Discovery is noisy.** Good-fit remote jobs are scattered across many platforms
-   (RemoteOK, Remotive, Himalayas, WeWorkRemotely…). Scrolling every site daily is slow,
-   and most postings aren't a real match for a given freelancer's skills or rate.
-2. **No idea where they actually stand.** Freelancers waste applications on gigs they were
-   never going to win, instead of focusing on the ones they *can*.
-3. **Proposals are hard — especially in English.** Writing a convincing, personalized cover
-   letter for every job is draining, and generic templates get ignored by clients.
+**Discover** jobs in one feed → **Score** fit (0–100, explainable) → **Draft** a proposal in your voice → **Learn** from won/lost outcomes. Human always reviews & sends — never auto-apply.
 
-The result: wasted hours, low win rates, and lost earnings for people whose income depends
-on it.
+## 💰 Business model
 
-## 💡 The solution — how GigPilot works
-
-GigPilot is one clean workspace that turns that daily grind into a focused routine:
-
-1. **Discover** — Jobs from multiple remote platforms are aggregated into a single, filterable
-   feed, so there's one place to look instead of ten.
-2. **Score your fit** — Each job gets an AI **fit score (0–100)** broken into four dimensions —
-   **skills, seniority, rate, and freshness** — so a freelancer instantly sees which gigs are
-   worth pursuing and *why*.
-3. **Draft in your voice** — With one click, GigPilot writes a tailored proposal draft that
-   matches the job *and* the freelancer's own writing style (learned from samples they add).
-   The human always edits and sends — GigPilot never auto-submits.
-4. **Learn & improve** — Freelancers log outcomes (won / lost / no-response). A dashboard shows
-   win rate and trends, and scoring recalibrates over time so the feed keeps getting smarter.
-
-### User flow
-
-```
-Landing ─▶ Job Feed ─▶ Job Detail ─▶ Fit Score + "Why" ─▶ Generate Proposal ─▶ Edit & Copy
-                                                                 │
-                                        Proposals (track outcomes) ─▶ Dashboard (win-rate analytics)
-```
+Freemium: free tier (daily scoring + limited drafts) → **Pro** subscription (more drafts, priority scoring, analytics). AI cost is capped by a credit system, keeping unit economics positive at scale.
 
 ---
 
-## 🖥️ What's in this mockup (clickable now)
+## 🏗️ Architecture (detailed)
 
-- **Landing page** — product story and pricing.
-- **Job feed** (`/app`) — browse demo jobs; filter by platform & minimum score; sort by newest / best match.
-- **Job detail** (`/app/jobs/[id]`) — fit-score breakdown with a "Why this score?" explanation, and a one-click proposal draft you can edit, copy, or export.
-- **Proposals** (`/app/proposals`) — list of proposals with status badges and win/lost tracking.
-- **Dashboard** (`/app/dashboard`) — win rate, outcome breakdown, and proposals-over-time charts (Recharts).
-- **Settings** (`/app/settings`) — profile, writing samples, and plan/credits UI.
-- **Login / Signup** — included as UI; **mocked** (any input "signs you in"). No real auth yet.
+### Design principles
 
-Everything is **responsive**, **dark-themed**, and built with **accessible** components
-(focus states, semantic markup, no color-only meaning).
+- **Decoupled frontend.** The UI talks to the backend only through one API client. Today that client returns mock data; in Round 3 it points at the real API — **zero UI rewrites**.
+- **Reactive, explainable AI.** Jobs are pre-filtered by vector similarity *before* any LLM call, so scoring is cheap and every score comes with a reason — not a black box.
+- **Human-in-the-loop.** GigPilot drafts; the user edits and submits.
+- **Cost & safety by default.** AI calls are cached and metered (credit spent only on success); all external job text is treated as untrusted and sanitized.
 
----
-
-## 🏗️ Architecture
-
-**Now (Round 1 — live):** a pure client app. No server, no secrets.
+### System overview (planned full product)
 
 ```
-Browser ──▶ Next.js (App Router) on Vercel ──▶ in-memory mock data (lib/api.ts, lib/auth.tsx)
-```
-
-**Planned (Round 3 build — the real product):**
-
-```
-Browser ──▶ Next.js (Vercel)
-                │  REST over HTTPS (JWT auth)
+┌─────────────────────────────────────────────────────────────────────┐
+│  CLIENT (Vercel)                                                      │
+│  Next.js App Router · React · TanStack Query                         │
+│  Landing · Job Feed · Job Detail · Proposals · Dashboard · Settings  │
+└───────────────┬─────────────────────────────────────────────────────┘
+                │  HTTPS · REST · JWT (access + refresh)
                 ▼
-          FastAPI (Python)
-           ├─ PostgreSQL + pgvector   → users, jobs, proposals, skill/job embeddings
-           ├─ Redis + Celery          → scheduled job fetching & background scoring
-           ├─ Source adapters         → RemoteOK · Remotive · Himalayas · WeWorkRemotely
-           └─ AI layer
-                ├─ Embeddings          → semantic skill↔job matching (vector search)
-                ├─ LLM                 → fit scoring + proposal drafting in user's voice
-                └─ Guardrails          → prompt-injection & PII sanitization on untrusted text
+┌─────────────────────────────────────────────────────────────────────┐
+│  API LAYER — FastAPI                                                  │
+│  Auth · Jobs · Scoring · Drafting · Proposals · Credits · Analytics  │
+└───┬───────────────┬────────────────────┬────────────────────────────┘
+    │               │                    │
+    ▼               ▼                    ▼
+┌────────┐   ┌──────────────┐   ┌──────────────────────────────────┐
+│  DATA  │   │  WORKERS     │   │  AI LAYER                         │
+│ Postgres│  │ Redis+Celery │   │ Embeddings → vector match        │
+│ +pgvector│ │ scheduled    │   │ LLM → scoring + drafting         │
+│  Redis  │  │ ingest+score │   │ Guardrails → injection/PII clean │
+└────────┘   └──────┬───────┘   └──────────────────────────────────┘
+                    │  fetch & normalize
+                    ▼
+        RemoteOK · Remotive · Himalayas · WeWorkRemotely
 ```
 
-The frontend is deliberately decoupled from the backend through a single API client, so
-swapping today's mock layer for the real FastAPI endpoints during the build phase requires
-**no changes to the UI components.**
+### Layers
+
+- **Client** — Next.js (App Router) on Vercel. Server-renders static shells; data fetched client-side via TanStack Query. No secrets.
+- **API** — FastAPI service exposing REST endpoints; validates all input, enforces JWT auth, and filters every query by the authenticated user.
+- **Workers** — Celery + Redis run scheduled job ingestion and background scoring so the request path stays fast.
+- **Data** — PostgreSQL for relational data; **pgvector** for skill/job embeddings and similarity search; Redis for cache + task broker.
+- **AI** — an embedding model (semantic matching) and an LLM (scoring + drafting), wrapped in guardrails for untrusted text.
+
+### Data flow A — discovery & scoring (background)
+
+```
+Scheduler ─▶ Adapters fetch jobs ─▶ normalize + upsert (Postgres)
+         ─▶ embed job text (pgvector)
+         ─▶ pre-filter candidates by vector similarity to user profile
+         ─▶ LLM scores top candidates (skills · seniority · rate · freshness)
+         ─▶ cache score + reasoning ─▶ feed reads via API
+```
+
+### Data flow B — proposal drafting (on demand)
+
+```
+User clicks "Generate" ─▶ API checks credits ─▶ build prompt
+   (job + user profile + retrieved writing samples)
+   ─▶ guardrails sanitize job text ─▶ LLM drafts proposal
+   ─▶ deduct 1 credit (only on success) + log usage
+   ─▶ return draft ─▶ user edits/saves ─▶ logs outcome ─▶ analytics update
+```
+
+### Required components
+
+| # | Component | Layer | Responsibility | Technology | Status |
+|---|-----------|-------|----------------|------------|--------|
+| 1 | Web App | Client | Routing, screens, UX | Next.js 14, React 18, TS | ✅ Done |
+| 2 | UI Library | Client | Buttons, forms, modals, charts, states | Tailwind, Recharts, lucide | ✅ Done |
+| 3 | API Client | Client | Single gateway to backend (mock now) | fetch wrapper (`lib/api.ts`) | ✅ Done (mock) |
+| 4 | Auth Context | Client | Session/user state in UI | React context (`lib/auth.tsx`) | ✅ Done (mock) |
+| 5 | API Gateway | API | REST endpoints, validation, JWT | FastAPI, Pydantic | 🔜 Planned |
+| 6 | Auth Service | API | Signup/login/refresh, hashing | FastAPI, JWT, bcrypt | 🔜 Planned |
+| 7 | Job Ingestion | Workers | Fetch + normalize + upsert jobs | Celery, Redis, adapters | 🔜 Planned |
+| 8 | Source Adapters | Workers | RemoteOK/Remotive/Himalayas/WWR | HTTP clients | 🔜 Planned |
+| 9 | Scoring Service | AI/API | 4-dimension fit score + reasoning | Embeddings + LLM | 🔜 Planned |
+| 10 | Drafting Service | AI/API | Proposal grounded on user voice | LLM + retrieval | 🔜 Planned |
+| 11 | Guardrails | AI | Prompt-injection / PII sanitization | Validation layer | 🔜 Planned |
+| 12 | Credits/Quota | API | Metering, plan limits | FastAPI + DB | 🔜 Planned |
+| 13 | Analytics | API | Win rate, trends, recalibration | SQL aggregation | 🔜 Planned |
+| 14 | Relational DB | Data | Users, jobs, proposals, usage | PostgreSQL | 🔜 Planned |
+| 15 | Vector Store | Data | Skill/job embeddings + search | pgvector | 🔜 Planned |
+| 16 | Cache/Broker | Data | Cache + Celery task queue | Redis | 🔜 Planned |
+| 17 | Scheduler | Infra | Periodic ingest/score jobs | Celery beat / cron | 🔜 Planned |
+| 18 | Frontend Hosting | Infra | Build & serve the web app | Vercel | ✅ Done |
 
 ---
 
-## 🧠 How the AI will work (Round 3)
+## 🖥️ In the mockup now
 
-- **Fit scoring is reactive and explainable.** Instead of blindly calling an LLM on every job,
-  GigPilot pre-filters candidates with vector similarity between the freelancer's skill profile
-  and the job embedding, then uses an LLM to produce a transparent four-dimension score with a
-  short reasoning note — not a black box.
-- **Drafting is personalized, not a template.** The model is grounded on the specific job *plus*
-  the freelancer's own past writing samples, so proposals sound like them.
-- **It's a co-pilot, not an autopilot.** A human reviews and sends every proposal. GigPilot never
-  auto-applies.
-- **Cost-controlled & safe.** AI calls are cached and metered (a credit is only spent on a
-  successful draft), and all external job text is treated as untrusted and sanitized before use.
+Landing · Job feed (filter/sort) · Job detail (fit-score breakdown + mock draft) · Proposals (outcome tracking) · Dashboard (charts) · Settings · mocked Login/Signup. Responsive, dark-themed, accessible.
 
-> This goes beyond a "prompt wrapper": the value is in the matching, scoring logic, grounding on
-> user data, and the feedback loop — not a single call to a chatbot.
+## 🛣️ Build roadmap (Dec 11–20)
 
----
-
-## 💰 Business model (sustainable by design)
-
-- **Freemium.** Free tier: daily scoring + a limited number of AI drafts/month. **Pro** tier
-  (monthly subscription): higher draft limits, priority scoring, and advanced analytics.
-- **Why it scales:** the cost per user is dominated by metered AI usage, which is capped by the
-  credit system — so unit economics stay positive as the user base grows across Bangladesh's
-  large freelancer community and, later, the wider region.
-
----
-
-## 🛣️ Roadmap — what will be built (Dec 11–20)
-
-- [ ] **Auth:** real email/password sign-up, JWT + refresh sessions, onboarding.
-- [ ] **Job ingestion:** adapters for the 4 remote platforms with scheduled, idempotent fetching.
-- [ ] **AI fit-scoring:** embeddings + LLM producing the four-dimension score and reasoning.
-- [ ] **Proposal generation:** grounded on job + the user's writing samples.
-- [ ] **Credits & quotas:** usage metering and plan limits.
-- [ ] **Analytics:** real win/loss data powering the dashboard and score recalibration.
-- [ ] **Safety:** prompt-injection / PII guardrails and basic evaluation suite.
-- [ ] **Deploy:** backend + database live, connected to this frontend.
-
----
+Auth → job ingestion → fit-scoring → drafting → credits → analytics → guardrails/evals → deploy backend. (Maps to components 5–17 above.)
 
 ## 🧩 Tech stack
 
-**Frontend (this repo):** Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS ·
-TanStack Query · React Hook Form + Zod · Recharts · lucide-react.
+**Frontend:** Next.js 14 · React 18 · TypeScript · Tailwind · TanStack Query · RHF+Zod · Recharts.
+**Backend (planned):** Python · FastAPI · PostgreSQL + pgvector · Redis + Celery · LLM + embeddings.
 
-**Planned backend:** Python · FastAPI · PostgreSQL + pgvector · Redis + Celery · an LLM provider
-+ embedding model.
-
----
-
-## 🚀 Run locally
+## 🚀 Run & deploy
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Production build:
+Standard Next.js at repo root → Vercel auto-detects it (no env vars). Push to `main` = auto-deploy.
 
-```bash
-npm run build && npm run start
-```
+## 🎓 Competition · 🤖 AI disclosure · 📄 License
 
-## ☁️ Deployment
-
-This is a standard Next.js app at the repo root, so **Vercel auto-detects it — no environment
-variables, no configuration.** Import the repo on [vercel.com](https://vercel.com) → **Deploy**.
-Every push to `main` triggers a new deployment automatically.
-
----
-
-## 🎓 Competition details
-
-> **Team: fill in before final submission.**
-> - **Category:** _(one of the six Aethermind categories — e.g. Education / Edtech)_
-> - **UN SDG target:** _(e.g. SDG 8.3 — decent work & entrepreneurship, and/or SDG 4.4 — job-ready skills)_
-> - **How it helps:** GigPilot raises the income and win rate of Bangladeshi online freelancers
->   by making remote work easier to find, qualify for, and apply to.
-
-## 🤖 AI & third-party tools disclosure (Rulebook §7.2)
-
-- This frontend mockup was adapted into a frontend-only prototype with help from AI coding tools.
-- Open-source libraries used are listed in [`package.json`](package.json).
-- The deployed mockup calls **no external AI API** — all "scoring" and "drafting" shown here
-  return static placeholder content.
-
-## 📄 License
-
-[MIT](LICENSE) — open source, per Rulebook §7.1.
-
-## 👥 Team
-
-_Add your team name and members here._
+- **Category / SDG:** _fill in — e.g. Edtech · SDG 8.3 (decent work) / 4.4 (job-ready skills)._
+- **Team:** _add names here._
+- AI coding tools assisted this mockup; libraries listed in [`package.json`](package.json). The deployed mockup calls **no external AI API**. (Rulebook §7.2)
+- Licensed under [MIT](LICENSE). (Rulebook §7.1)
